@@ -1,69 +1,85 @@
-1. Project Overview
+Freshservice Ticket Retriever – AI Intern Assessment
+Introduction
 
-This project demonstrates an end-to-end pipeline for:
+This project is part of the Artificial Intelligence Intern application. It demonstrates skills in:
 
-Web Scraping – extracting textual data from a given webpage.
+Web scraping
 
-RAG Pipeline – indexing documents and enabling retrieval-based Q&A.
+Working with APIs
 
-Streamlit UI – user-friendly interface for asking questions and retrieving answers.
+Building a system to answer questions based on scraped data
 
-2. Features
+The system scrapes the Freshservice API documentation and allows users to query ticket-related data.
 
-Scraper: Fetches and parses HTML content, extracts text, and stores attributes in JSON format.
+Problem Statement
 
-RAG Pipeline:
+Scrape data from the Freshservice API (primary target: Ticket Attributes
+)
 
-Splits documents into chunks.
+Answer user questions based on the scraped data using a retrieval system
 
-Embeds text using language models.
+Features
 
-Retrieves relevant chunks for answering user queries.
+Web Scraping (scraper.py)
 
-Streamlit App: Interactive web UI to ask natural language questions and view results.
+Fetches ticket details (ID, status, assignee, priority, description, requester, created/updated date)
 
-3. Project Structure
-AI-ASSESSMENT-LINKEYE/
-│
-├── data/                     # Stores scraped/added documents
-│   └── ticket_attributes.json
-│
-├── src/                      # Source code
-│   ├── scraper.py            # Scrapes webpage and saves results
-│   ├── rag_pipeline.py       # Retrieval-Augmented Generation pipeline
-│   └── streamlit_app.py      # Streamlit user interface
-│
-├── requirements.txt          # Python dependencies
-├── README.md                 # Project guide
-└── Documentation.md          # Detailed documentation
+Handles multiple tickets and outputs structured data
 
-4. Installation & Setup
-Clone Repository
-git clone https://github.com/Ankitha290603/AI-ASSESMENT-LINKEYE.git
-cd AI-ASSESMENT-LINKEYE
+RAG Pipeline (rag_pipeline.py)
 
-Install Dependencies
-pip install -r requirements.txt
+Builds a vector store from scraped data
 
-5. Running the Project
-(A) Run the Scraper
+Supports user queries and returns relevant ticket information
+
+Handles both specific queries (e.g., ticket by ID) and general queries (e.g., “high priority tickets”)
+
+Local Embeddings / LLM Workaround
+
+The project description mentions using an LLM
+
+OpenAI API could not be used due to API key restrictions
+
+Instead, SentenceTransformerEmbeddings (HuggingFace) is used to simulate LLM-based retrieval
+
+This approach ensures relevant answers without requiring an active OpenAI API key
+
+User Interface (ui.py) – Optional
+
+Simple Streamlit interface for interactive queries
+
+Displays ticket details based on user input
+
+Example Usage
+
+Run scraper:
+
 python src/scraper.py
 
 
-(B) Run the RAG Pipeline
+Run RAG pipeline:
+
 python src/rag_pipeline.py
 
 
-Splits documents
+Run Streamlit UI:
 
-Creates embeddings
-
-Answers user queries
-
-(C) Launch Streamlit UI
-streamlit run src/streamlit_app.py
+streamlit run src/ui.py
 
 
-Open the local browser link (e.g., http://localhost:8501).
+Sample Query:
 
-Ask any question about the documents.
+Your Question: status of ticket 101?
+
+
+Answer:
+
+id: 101
+status: Open
+assignee: Alice
+priority: Medium
+subject: Cannot reset password
+description: User is unable to reset their password via the portal
+requester: John
+created_at: 2025-09-25
+updated_at: 2025-09-26
