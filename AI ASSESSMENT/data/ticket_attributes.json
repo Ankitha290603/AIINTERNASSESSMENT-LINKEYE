@@ -1,0 +1,11 @@
+{
+    "id": "Unique identifier for the ticket",
+    "status": "Current status of the ticket",
+    "priority": "Level of urgency for the ticket",
+    "subject": "Short title of the ticket",
+    "description": "Detailed explanation of the issue",
+    "requester": "Person who raised the ticket",
+    "assignee": "Agent assigned to resolve the ticket",
+    "created_at": "When the ticket was created",
+    "updated_at": "Last updated timestamp"
+}
