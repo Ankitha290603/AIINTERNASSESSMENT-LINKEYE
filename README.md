@@ -83,3 +83,22 @@ description: User is unable to reset their password via the portal
 requester: John
 created_at: 2025-09-25
 updated_at: 2025-09-26
+
+
+Notes
+
+The LLM integration is simulated via local embeddings due to API key constraints.
+
+Confidence scores and citations are optional; the system focuses on returning relevant ticket information.
+
+UI is optional but included for easier demonstration.
+
+Deliverables
+
+Full codebase in GitHub repository
+
+Video explanation of the project
+
+Documentation (this README)
+
+Google Drive link with code, video, and documentation
